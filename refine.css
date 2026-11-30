@@ -94,12 +94,8 @@ a { font-weight:700; }
 .pub-abstract { border-left-color:var(--primary); border-radius:4px 9px 9px 4px; }
 .pub-links { gap:6px; margin-top:7px; }
 .pub-link-divider { align-self:center; margin:0 2px; color:rgba(52,68,90,.38); font-size:.72rem; font-weight:500; line-height:23px; user-select:none; }
-.pub-badge,.pub-links .bibtex-toggle,.pub-links .abstract-toggle,.pub-action { display:inline-flex; align-items:center; min-height:23px; padding:3px 8px; border:1px solid rgba(49,95,140,.13); border-radius:6px; font-size:.7rem; font-weight:750; line-height:1; text-decoration:none !important; }
 .badge-impact { color:#3e6e86; border-color:rgba(62,110,134,.17); background:#edf4f7; }
 .badge-jcr { color:#4b7979; border-color:rgba(75,121,121,.17); background:#eff6f5; }
-.pub-links .bibtex-toggle,.pub-links .abstract-toggle,.pub-action { color:#34445a; border-color:rgba(52,68,90,.13); background:rgba(255,255,255,.76); }
-.pub-links .bibtex-toggle:hover,.pub-links .abstract-toggle:hover,.pub-action:hover { background:#fff; text-decoration:none; }
-.pub-links .is-unavailable { color:#9aa3ad; border-color:rgba(120,130,142,.11); background:rgba(230,233,236,.6); cursor:default; pointer-events:none; }
 .bibtex-panel { position:relative; margin-top:8px; padding:12px 76px 12px 13px; border:1px solid var(--border); border-radius:9px; background:rgba(240,244,247,.78); overflow:auto; }
 .bibtex-panel[hidden] { display:none; }
 .bibtex-panel code { display:block; color:#34445a; font:500 .72rem/1.5 ui-monospace,SFMono-Regular,Consolas,monospace; white-space:pre-wrap; }
@@ -190,7 +186,6 @@ body:has(.life-page-header) { --ink:#351d20; --muted:#6f5553; --soft:#947c76; --
 .sidebar-visitors .section-kicker { display:block; margin-bottom:10px; font-size:.7rem; }
 .sidebar-visitors .visitor-map { min-height:95px; padding:0; border:0; border-radius:8px; background:transparent; overflow:hidden; }
 .map-widget-fallback { display:grid; place-items:center; width:190px; height:95px; padding:14px; border:1px solid rgba(34,68,99,.13); border-radius:8px; color:var(--soft); background:radial-gradient(circle at 35% 35%,rgba(255,255,255,.72),rgba(205,220,231,.54)); font-size:.66rem; line-height:1.35; text-align:center; box-sizing:border-box; }
-.visitor-map:has(iframe) .map-widget-fallback,.visitor-map:has(img) .map-widget-fallback { display:none; }
 .sidebar-visitors .visitor-map > * { max-width:100%; }
 .sidebar-visitors .visitor-count { max-width:100%; height:auto; margin:10px auto 0; }
 .home-content { display:grid; grid-template-columns:minmax(0,1.35fr) minmax(250px,.75fr); gap:22px 30px; min-width:0; }
@@ -226,15 +221,19 @@ body.cards-leaving .profile-sidebar > * { animation:rail-depart .30s both cubic-
 .badge-award { color:#a53b42; border-color:rgba(165,59,66,.17); background:#fbefef; }
 
 /* Publication controls share one box model whether they link, toggle, or are disabled. */
-.pub-links .pub-badge,.pub-links .bibtex-toggle,.pub-links .abstract-toggle,.pub-links a.pub-action,.pub-links span.pub-action { display:inline-flex; align-items:center; justify-content:center; box-sizing:border-box; min-height:23px; margin:0; padding:3px 8px; border-radius:6px; font-size:.7rem; font-weight:750; line-height:1; text-decoration:none !important; }
+.pub-links .pub-badge,.pub-links .bibtex-toggle,.pub-links .abstract-toggle,.pub-links a.pub-action,.pub-links span.pub-action { display:inline-flex; align-items:center; justify-content:center; box-sizing:border-box; min-height:23px; margin:0; padding:3px 8px; border:1px solid transparent; border-radius:6px; font-size:.7rem; font-weight:750; line-height:1; white-space:nowrap; text-decoration:none !important; }
 .pub-links .bibtex-toggle,.pub-links .abstract-toggle,.pub-links a.pub-action,.pub-links span.pub-action { border:1px solid rgba(52,68,90,.13); color:#34445a; background:rgba(255,255,255,.76); }
 .pub-links .bibtex-toggle:hover,.pub-links .abstract-toggle:hover,.pub-links a.pub-action:hover { border-color:rgba(52,68,90,.2); color:#34445a; background:#fff; }
-.pub-links span.pub-action.is-unavailable,.pub-links .pub-badge.is-unavailable { border-color:rgba(120,130,142,.11); color:#9aa3ad; background:rgba(230,233,236,.68); }
+.pub-links span.pub-action.is-unavailable,.pub-links .pub-badge.is-unavailable { border-color:rgba(120,130,142,.11); color:#9aa3ad; background:rgba(230,233,236,.68); cursor:default; pointer-events:none; }
 .badge-rising { color:#5f7d6c; border-color:rgba(95,125,108,.17); background:#f1f6f2; }
 .badge-journal { color:#315f8c; border-color:rgba(49,95,140,.18); background:#eaf1f7; }
 .pub-links .badge-proceeding { color:#826128; border-color:rgba(130,97,40,.18); background:#fbf5e8; }
 .pub-links .badge-presentation { color:#5d5a91; border-color:rgba(93,90,145,.18); background:#f1f0fa; }
 .pub-links .badge-award { color:#a53b42; border-color:rgba(165,59,66,.17); background:#fbefef; }
+
+.sidebar-visitors .visitor-map { position:relative; }
+.sidebar-visitors .map-widget-fallback { position:absolute; inset:0; z-index:0; width:auto; height:auto; }
+.visitor-map-frame { position:relative; z-index:1; display:block; width:190px; max-width:100%; height:95px; border:0; background:transparent; }
 
 @media (max-width:900px) {
   .home-layout { grid-template-columns:220px minmax(0,1fr); gap:30px; }
