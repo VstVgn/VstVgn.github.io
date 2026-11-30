@@ -120,43 +120,35 @@
 
   function initializeVisitorMap() {
     const container = document.querySelector(".visitor-map");
-    const loadButton = container?.querySelector(".visitor-map-load");
-    const fallback = container?.querySelector(".map-widget-fallback");
-    if (!container || !loadButton || !fallback) return;
+    const status = container?.querySelector(".map-widget-status");
+    if (!container || !status) return;
 
-    loadButton.addEventListener("click", () => {
-      const zh = document.documentElement.lang.startsWith("zh");
-      loadButton.disabled = true;
-      loadButton.textContent = zh ? "正在加载地图…" : "Loading map…";
-      fallback.hidden = true;
+    const loadMap = () => {
+      const script = document.createElement("script");
+      script.type = "text/javascript";
+      script.id = "mapmyvisitors";
+      script.src = "https://mapmyvisitors.com/map.js?d=BDCIpGPcllW_cc_8S6606R4wEOKuxlZDSg9WOdwCF6E&cl=ffffff&w=a";
+      script.async = true;
+      container.append(script);
 
-      const frame = document.createElement("iframe");
-      frame.className = "visitor-map-frame";
-      frame.src = "visitor-map.html";
-      frame.title = zh ? "实时访客地图" : "Live visitor map";
-      frame.loading = "lazy";
-      frame.referrerPolicy = "no-referrer";
-      frame.scrolling = "no";
-      container.append(frame);
+      const poll = window.setInterval(() => {
+        if (!container.querySelector("#mapmyvisitors-widget")) return;
+        window.clearInterval(poll);
+        window.clearTimeout(timeout);
+        status.hidden = true;
+      }, 300);
+      const timeout = window.setTimeout(() => {
+        window.clearInterval(poll);
+        status.dataset.en = "Visitor map unavailable on this network";
+        status.dataset.zh = "当前网络无法加载访客地图";
+        status.textContent = document.documentElement.lang.startsWith("zh")
+          ? status.dataset.zh
+          : status.dataset.en;
+      }, 15000);
+    };
 
-      const showFailure = () => {
-        frame.remove();
-        loadButton.hidden = true;
-        fallback.hidden = false;
-      };
-      const timeout = window.setTimeout(showFailure, 10000);
-      frame.addEventListener("load", () => {
-        window.setTimeout(() => {
-          try {
-            if (!frame.contentDocument?.querySelector("#mapmyvisitors-widget")) return showFailure();
-            window.clearTimeout(timeout);
-            loadButton.hidden = true;
-          } catch {
-            showFailure();
-          }
-        }, 800);
-      }, { once: true });
-    }, { once: true });
+    if ("requestIdleCallback" in window) requestIdleCallback(loadMap, { timeout: 1500 });
+    else window.setTimeout(loadMap, 0);
   }
 
   function initializePublicationFilters() {

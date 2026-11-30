@@ -11,7 +11,7 @@
   <script>document.documentElement.lang=new URLSearchParams(location.search).get('lang')==='zh'?'zh-CN':'en'</script>
 
   <link rel="stylesheet" href="style.css" />
-  <link rel="stylesheet" href="refine.css?v=20261130-18" />
+  <link rel="stylesheet" href="refine.css?v=20261130-19" />
 </head>
 
 <body>
@@ -57,8 +57,7 @@
       <div class="sidebar-visitors">
         <span class="section-kicker" data-en="Visitors" data-zh="访客分布">Visitors</span>
 	<div class="visitor-map" aria-label="Live visitor map">
-          <button class="visitor-map-load" type="button" data-en="Load visitor map" data-zh="加载访客地图">Load visitor map</button>
-          <span class="map-widget-fallback" data-en="Visitor map unavailable" data-zh="访客地图暂不可用" hidden>Visitor map unavailable</span>
+          <span class="map-widget-status" data-en="Loading visitor map…" data-zh="正在加载访客地图…">Loading visitor map…</span>
         </div>
       </div>
     </aside>
@@ -343,6 +342,6 @@
     <span data-en="Last updated · Nov 16, 2026" data-zh="最近更新 · 2026 年 11 月 16 日">Last updated · Nov 16, 2026</span>
     <span class="footer-signature">@Ziyao Su</span>
   </footer>
-  <script src="site.js?v=20261130-21"></script>
+  <script src="site.js?v=20261130-23"></script>
 </body>
 </html>
