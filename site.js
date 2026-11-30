@@ -118,6 +118,47 @@
     render();
   }
 
+  function initializeVisitorMap() {
+    const container = document.querySelector(".visitor-map");
+    const loadButton = container?.querySelector(".visitor-map-load");
+    const fallback = container?.querySelector(".map-widget-fallback");
+    if (!container || !loadButton || !fallback) return;
+
+    loadButton.addEventListener("click", () => {
+      const zh = document.documentElement.lang.startsWith("zh");
+      loadButton.disabled = true;
+      loadButton.textContent = zh ? "正在加载地图…" : "Loading map…";
+      fallback.hidden = true;
+
+      const frame = document.createElement("iframe");
+      frame.className = "visitor-map-frame";
+      frame.src = "visitor-map.html";
+      frame.title = zh ? "实时访客地图" : "Live visitor map";
+      frame.loading = "lazy";
+      frame.referrerPolicy = "no-referrer";
+      frame.scrolling = "no";
+      container.append(frame);
+
+      const showFailure = () => {
+        frame.remove();
+        loadButton.hidden = true;
+        fallback.hidden = false;
+      };
+      const timeout = window.setTimeout(showFailure, 10000);
+      frame.addEventListener("load", () => {
+        window.setTimeout(() => {
+          try {
+            if (!frame.contentDocument?.querySelector("#mapmyvisitors-widget")) return showFailure();
+            window.clearTimeout(timeout);
+            loadButton.hidden = true;
+          } catch {
+            showFailure();
+          }
+        }, 800);
+      }, { once: true });
+    }, { once: true });
+  }
+
   function initializePublicationFilters() {
     const controls = [...document.querySelectorAll("[data-publication-filter]")];
     if (!controls.length) return;
@@ -463,6 +504,7 @@
 
   const initialize = () => {
     initializeNews();
+    initializeVisitorMap();
     document.querySelectorAll("[data-year-section] .pub-list").forEach(list => {
       [...list.children]
         .sort((a, b) => Number(a.dataset.sort) - Number(b.dataset.sort))
